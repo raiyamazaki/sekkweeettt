@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>404 — Page Not Found</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  overflow: hidden;
+  transition: background 0.8s ease;
+}
+
+/* ===== ERROR PAGE ===== */
+#errorPage {
+  max-width: 640px;
+  padding: 40px;
+  color: #1f2937;
+}
+
+#errorPage h1 {
+  font-size: 1.9em;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+#errorPage p {
+  color: #4b5563;
+  line-height: 1.6;
+  min-height: 48px;
+}
+
+#errorPage ul {
+  margin-left: 20px;
+  color: #4b5563;
+}
+
+#errorPage button {
+  margin-top: 30px;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#errorPage button:hover {
+  background: #1e40af;
+}
+
+/* ===== VALENTINE PAGE ===== */
+#valentinePage {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ffe4ec, #ffffff);
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  padding: 55px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.18);
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  animation: cardEnter 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 2;
+}
+
+@keyframes cardEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card h1 {
+  color: #ec4899;
+  font-size: 2.3em;
+  margin-bottom: 20px;
+  animation: heartbeat 3s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.card p {
+  color: #6b7280;
+  margin-bottom: 40px;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  position: relative;
+  height: 100px;
+}
+
+.buttons button,
+#noBtn {
+  padding: 14px 32px;
+  font-size: 16px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* YES */
+#yesBtn {
+  background: #f472b6;
+  color: white;
+}
+
+#yesBtn:hover {
+  background: #ec4899;
+}
+
+/* NO (FREE ROAMING) */
+#noBtn {
+  background: #e5e7eb;
+  color: #475569;
+  position: fixed;
+  display: none; /* IMPORTANT: hidden until Retry */
+  z-index: 4;
+}
+
+/* ===== VIDEO OVERLAY ===== */
+#videoOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 228, 236, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+#videoOverlay video {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 24px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+}
+
+/* ===== HEARTS ===== */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-300px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== ERROR PAGE ===== -->
+<div id="errorPage">
+  <h1>404 — Page Not Found</h1>
+  <p id="errorText"></p>
+  <ul>
+    <li>Check the URL for typos</li>
+    <li>Refresh the page</li>
+    <li>Contact the website owner</li>
+  </ul>
+  <button onclick="goToValentine()">Retry</button>
+</div>
+
+<!-- ===== VALENTINE PAGE ===== -->
+<div id="valentinePage">
+  <div class="card">
+    <h1 id="typeText"></h1>
+    <p>No pressure....</p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES :0</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NO BUTTON ===== -->
+<button id="noBtn">NO :(</button>
+
+<!-- ===== VIDEO ===== -->
+<div id="videoOverlay">
+  <video id="valentineVideo" src="valentine.mp4" loop></video>
+</div>
+
+<script>
+/* ===== ERROR TYPING ===== */
+const errorMessage =
+  "The requested resource could not be found on this server.";
+let e = 0;
+const errorText = document.getElementById("errorText");
+
+function typeError() {
+  if (e < errorMessage.length) {
+    errorText.textContent += errorMessage.charAt(e);
+    e++;
+    setTimeout(typeError, 40);
+  }
+}
+typeError();
+
+/* ===== SWITCH TO VALENTINE ===== */
+function goToValentine() {
+  document.body.style.background = "#ffe4ec";
+  document.getElementById("errorPage").style.display = "none";
+  document.getElementById("valentinePage").style.display = "flex";
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.display = "block";
+  noBtn.style.left = "60%";
+  noBtn.style.top = "60%";
+
+  typeValentine();
+}
+
+/* ===== VALENTINE TYPING ===== */
+const valentineText = "Mary Joyce, Mj, My Sweet Girl, Baby, will you be my Valentine? <3";
+let v = 0;
+const typeTarget = document.getElementById("typeText");
+
+function typeValentine() {
+  if (v < valentineText.length) {
+    typeTarget.textContent += valentineText.charAt(v);
+    v++;
+    setTimeout(typeValentine, 60);
+  }
+}
+
+/* ===== NO BUTTON AVOID CURSOR ===== */
+const noBtn = document.getElementById("noBtn");
+let noX = window.innerWidth * 0.6;
+let noY = window.innerHeight * 0.6;
+
+document.addEventListener("mousemove", (e) => {
+  if (noBtn.style.display !== "block") return;
+
+  const dx = noX - e.clientX;
+  const dy = noY - e.clientY;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+  const avoidRadius = 140;
+
+  if (distance < avoidRadius) {
+    const angle = Math.atan2(dy, dx);
+    noX += Math.cos(angle) * 70;
+    noY += Math.sin(angle) * 70;
+
+    noX = Math.max(20, Math.min(window.innerWidth - noBtn.offsetWidth - 20, noX));
+    noY = Math.max(20, Math.min(window.innerHeight - noBtn.offsetHeight - 20, noY));
+
+    noBtn.style.left = noX + "px";
+    noBtn.style.top = noY + "px";
+  }
+});
+
+/* ===== YES = PLAY VIDEO WITH AUDIO ===== */
+document.getElementById("yesBtn").addEventListener("click", () => {
+  const overlay = document.getElementById("videoOverlay");
+  const video = document.getElementById("valentineVideo");
+
+  overlay.style.display = "flex";
+  video.muted = false;
+  video.play();
+
+  spawnHearts(30);
+});
+
+/* ===== HEART EFFECT ===== */
+function spawnHearts(count) {
+  for (let i = 0; i < count; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "<3";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
